@@ -1,6 +1,5 @@
 local map = vim.keymap.set
 local gh = require("functions").gh
-local clear = require("nvim-dap.lua.dap.repl").clear
 vim.pack.add({
 	{ src = gh("bngarren/checkmate.nvim") },
 	{ src = gh("MeanderingProgrammer/render-markdown.nvim"), vim.version.range("*") },
