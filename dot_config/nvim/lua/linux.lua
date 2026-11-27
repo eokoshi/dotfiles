@@ -142,7 +142,6 @@ local function tabline_colors()
 	vim.api.nvim_set_hl(0, "MiniTablineCurrent", {
 		fg = vim.api.nvim_get_hl(0, { name = "Number" }).fg,
 		bg = vim.api.nvim_get_hl(0, { name = "StatusLine" }).bg,
-		dim = true,
 		italic = true,
 	})
 	vim.api.nvim_set_hl(0, "MiniTablineModifiedCurrent", {
