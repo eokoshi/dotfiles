@@ -142,18 +142,15 @@ local function tabline_colors()
 	vim.api.nvim_set_hl(0, "MiniTablineCurrent", {
 		fg = vim.api.nvim_get_hl(0, { name = "Number" }).fg,
 		bg = vim.api.nvim_get_hl(0, { name = "StatusLine" }).bg,
-		italic = true,
 	})
 	vim.api.nvim_set_hl(0, "MiniTablineModifiedCurrent", {
 		fg = vim.api.nvim_get_hl(0, { name = "Number" }).fg,
 		bg = vim.api.nvim_get_hl(0, { name = "StatusLine" }).bg,
-		dim = true,
 	})
 	vim.api.nvim_set_hl(0, "MiniTablineVisible", {
-		fg = vim.api.nvim_get_hl(0, { name = "Ignore" }).fg,
+		fg = vim.api.nvim_get_hl(0, { name = "Number" }).fg,
 		bg = vim.api.nvim_get_hl(0, { name = "StatusLine" }).bg,
 		dim = true,
-		italic = true,
 	})
 	vim.api.nvim_set_hl(0, "MiniTablineModifiedVisible", {
 		fg = vim.api.nvim_get_hl(0, { name = "Number" }).fg,
@@ -163,10 +160,12 @@ local function tabline_colors()
 	vim.api.nvim_set_hl(0, "MiniTablineHidden", {
 		fg = vim.api.nvim_get_hl(0, { name = "Number" }).fg,
 		dim = true,
+		italic = true,
 	})
 	vim.api.nvim_set_hl(0, "MiniTablineModifiedHidden", {
 		fg = vim.api.nvim_get_hl(0, { name = "Number" }).fg,
 		dim = true,
+		italic = true,
 	})
 end
 tabline_colors()
