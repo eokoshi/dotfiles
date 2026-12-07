@@ -1,5 +1,4 @@
 local WIDTH = 400
--- Extensions whose mime we answer ourselves (all TIFF-based scanner formats).
 local EXTS = { "svs", "ndpi", "tiff" }
 
 -- /tmp + mtime hash: survives restarts, refreshes when the slide changes.
@@ -19,9 +18,7 @@ end
 
 local M = {}
 
--- Answer the mime for slide formats ourselves, in front of the builtin
--- `mime.local` fetcher, so yazi never spawns `file` for them (tens of seconds
--- per directory over the NAS).
+-- Answer slide mimes ourselves: `file -bL` costs tens of seconds per directory on the NAS.
 function M:setup()
 	for _, ext in ipairs(EXTS) do
 		rt.plugin.fetchers:insert(1, { url = "*." .. ext, run = "wsi-preview.mime", prio = "high", group = "mime" })
