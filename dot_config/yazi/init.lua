@@ -1,4 +1,5 @@
 require("full-border"):setup()
+require("wsi-preview"):setup()
 require("git"):setup({
 	order = 150,
 })

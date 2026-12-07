@@ -11,11 +11,9 @@ prepend_previewers = [
   { url = "*.csv", run = 'piper -- echo "N rows: " && xan count "$1" && echo "" && xan flatten "$1" -l 1 && echo "" && xan stats "$1" | xan view -s type,count,mean' },
   { url = "*.sqfs", run = "archive" },
   { url = "*.squashfs", run = "archive" },
-  { url = "*.tiff", run = "noop" },
-  { url = "*.svs", run = "noop" },
-  { url = "*.ndpi", run = "noop" },
-  { url = "*.tif", run = "noop" },
+  { mime = "image/tiff", run = "wsi-preview" },
 ]
+prepend_preloaders = [{ mime = "image/tiff", run = "noop" }]
 prepend_fetchers = [
   { url = "*", run = "git", group = "git" },
   { url = "*/", run = "git", group = "git" },

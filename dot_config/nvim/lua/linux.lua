@@ -662,7 +662,6 @@ map("n", "<Leader>fr", function() Snacks.picker.recent() end, { desc = "recent" 
 map("n", "<Leader>fu", function() Snacks.picker.undo() end, { desc = "undo" })
 map("n", "<Leader>fz", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, { desc = "local config" })
 map("n", "<Leader>fs", function() Snacks.scratch.select() end, { desc = "search scratch buffers" })
-map("n", "<Leader>fS", function() Snacks.picker.scratch() end, { desc = "local config" })
 map("n", "<Leader>bs", function() Snacks.scratch() end, { desc = "scratch buffer" })
 map("n", "<Leader>uc", function() Snacks.picker.colorschemes() end, { desc = "search colorschemes" })
 map("n", "<Leader>uz", function() Snacks.zen.zoom() end, { desc = "zoom pane" })
