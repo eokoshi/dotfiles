@@ -9,6 +9,12 @@ prepend_previewers = [
   { url = "*.ipynb", run = 'piper -- nbpreview --no-paging --nerd-font --decorated --no-files --unicode --color --images --color-system=standard --theme=ansi_dark "$1"' },
   { url = "*.h5", run = 'piper -- h5ls "$1"' },
   { url = "*.csv", run = 'piper -- echo "N rows: " && xan count "$1" && echo "" && xan flatten "$1" -l 1 && echo "" && xan stats "$1" | xan view -s type,count,mean' },
+  { url = "*.sqfs", run = "archive" },
+  { url = "*.squashfs", run = "archive" },
+  { url = "*.tiff", run = "noop" },
+  { url = "*.svs", run = "noop" },
+  { url = "*.ndpi", run = "noop" },
+  { url = "*.tif", run = "noop" },
 ]
 prepend_fetchers = [
   { url = "*", run = "git", group = "git" },
@@ -20,19 +26,23 @@ edit = [
   { run = "$EDITOR %s", block = true, desc = "$EDITOR", for = "unix" },
   { run = "%EDITOR% %s", block = true, desc = "%EDITOR%", for = "windows" },
 ]
-csvlens = [
-  { run = "csvlens --colorful %s", block = true, for = "unix", desc = "csvlens" },
-]
 open = [
   { run = "xdg-open %s1", desc = "xdg-open" },
 ]
 view = [
   { run = "chafa %s", block = true, for = "unix", desc = "chafa" },
 ]
+csvlens = [
+  { run = "csvlens --colorful %s", block = true, for = "unix", desc = "csvlens" },
+]
+squashfuse = [
+  { run = "mkdir -p /tmp/yazi-sqfs && squashfuse %s1 /tmp/yazi-sqfs && yazi /tmp/yazi-sqfs && umount /tmp/yazi-sqfs/", block = true, desc = "Mount SquashFS and open" },
+]
 
 [open]
 prepend_rules = [
   { url = "*.csv", use = ["csvlens", "edit"] },
+  { url = "*.sqfs", use = ["squashfuse"] },
   { mime = "image/*", use = ["view"] },
 ]
 append_rules = [
