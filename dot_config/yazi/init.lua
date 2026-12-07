@@ -1,6 +1,5 @@
 require("full-border"):setup()
 require("wsi-preview"):setup()
-require("mime-ext"):setup()
 require("git"):setup({
 	order = 150,
 })
