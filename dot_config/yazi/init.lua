@@ -1,5 +1,6 @@
 require("full-border"):setup()
 require("wsi-preview"):setup()
+require("mime-ext"):setup()
 require("git"):setup({
 	order = 150,
 })
@@ -21,9 +22,7 @@ end
 -- add user:group to statusline
 Status:children_add(function()
 	local h = cx.active.current.hovered
-	if not h or ya.target_family() ~= "unix" then
-		return ""
-	end
+	if not h or ya.target_family() ~= "unix" then return "" end
 
 	return ui.Line({
 		ui.Span(ya.user_name(h.cha.uid) or tostring(h.cha.uid)):fg("magenta"),
