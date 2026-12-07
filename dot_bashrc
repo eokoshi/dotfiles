@@ -150,6 +150,7 @@ export EDITOR=nvim
 export SUDO_EDITOR=nvim
 export SYSTEMD_EDITOR=nvim
 export PATH=/home/ethan/.opencode/bin:$PATH
+export PATH="/home/ethan/.pi/agent/bin:$PATH"
 
 if [ -s "$HOME/.local/bin/env" ]; then
 	source  "$HOME/.local/bin/env"
