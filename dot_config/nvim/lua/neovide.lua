@@ -46,7 +46,6 @@ else -- night
 end
 
 --- network drive filepath fixing
-
 vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
 	group = vim.api.nvim_create_augroup("WslUncMounts", { clear = true }),
 	pattern = "*UNC*",
