@@ -45,6 +45,44 @@ else -- night
 	vim.cmd("colorscheme entryway")
 end
 
+--- network drive filepath fixing
+
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
+	group = vim.api.nvim_create_augroup("WslUncMounts", { clear = true }),
+	pattern = "*UNC*",
+	callback = function(ev)
+		if vim.b[ev.buf].unc_handled then return end
+
+		local unc = vim.fs.normalize(ev.match, { win = true }):match("%?/UNC/(.+)$") or ev.match:match("^//(.+)$")
+		if not unc then return end
+		unc = unc:gsub("^/+", ""):lower()
+
+		for _, line in ipairs(vim.fn.readfile("/proc/mounts")) do
+			local device, mount = line:match("^(%S+)%s+(%S+)")
+			if device then
+				device = device:gsub("\\(%d%d%d)", function(n) return string.char(tonumber(n, 8)) end):gsub("\\", "/"):gsub("^/+", ""):gsub("/+$", "")
+
+				if device:match("^[^/]+/[^/]+") then
+					local prefix = device:lower()
+					if unc:sub(1, #prefix) == prefix and (unc:sub(#prefix + 1, #prefix + 1) == "/" or #unc == #prefix) then
+						mount = mount:gsub("\\(%d%d%d)", function(n) return string.char(tonumber(n, 8)) end):gsub("/+$", "")
+
+						local rest = unc:sub(#prefix + 1):gsub("^/+", "")
+						local target = rest ~= "" and mount .. "/" .. rest or mount
+
+						vim.b[ev.buf].unc_handled = true
+						if vim.fn.filereadable(target) == 0 then return vim.notify("Target not readable in WSL: " .. target, vim.log.levels.ERROR) end
+
+						vim.cmd("keepalt file " .. vim.fn.fnameescape(target))
+						if ev.event == "BufNewFile" then vim.cmd("keepalt edit! " .. vim.fn.fnameescape(target)) end
+						return
+					end
+				end
+			end
+		end
+	end,
+})
+
 --- IME stuff
 local function set_ime(args)
 	if args.event:match("Enter$") then
