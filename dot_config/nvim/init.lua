@@ -30,7 +30,7 @@ vim.o.ignorecase = true
 vim.o.incsearch = true
 vim.o.linebreak = true
 vim.o.listchars = "space:␠,tab:_,conceal:?,nbsp:+"
-vim.o.messagesopt = "hit-enter,history:500,timeout:4000,pager:<CR>,progress:c"
+vim.o.messagesopt = "hit-enter,history:500,timeout:4000,pager:<CR>,progress:c,maxheight:50"
 vim.o.number = true
 vim.o.numberwidth = 2
 vim.o.ruler = false -- Disable the default ruler
@@ -71,14 +71,14 @@ require("vim._core.ui2").enable({
 	msg = {
 		---@type 'cmd'|'msg' Default message target, either in the cmdline or in a separate ephemeral message window.
 		---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target or table mapping |ui-messages| kinds and triggers to a target.
-		target = "msg",
 		targets = {
+			default = "msg",
 			shell_err = "cmd",
 			shell_out = "cmd",
 		},
 		dialog = { height = 0.5 },
 		msg = { height = 0.5 },
-		pager = { height = 1 },
+		pager = { height = 0.999 },
 	},
 })
 --- }}}
@@ -95,9 +95,13 @@ map("n", "<BS>", "<C-^>", { desc = "Switch to prev file" })
 map("n", "<Leader>x", "<CMD>tabclose<CR>", { desc = "::tabclose" })
 map("n", "<Leader>bd", "<CMD>bd!<CR>", { desc = "::bd!" })
 map("t", "<ESC><ESC>", "<C-\\><C-n>", { desc = "Escape terminal mode" })
-vim.keymap.set("n", "<C-\\>", function() vim.fn.feedkeys("gcc") end)
-vim.keymap.set("x", "<C-\\>", function() vim.fn.feedkeys("gc") end)
-vim.keymap.set("n", "gK", function() require("functions").keywordprg() end, { desc = "keywordprg" })
+map("n", "<C-\\>", function() vim.fn.feedkeys("gcc") end)
+map("x", "<C-\\>", function() vim.fn.feedkeys("gc") end)
+map("n", "gK", function() require("functions").keywordprg() end, { desc = "keywordprg" })
+map("n", "<C-[>", function()
+	local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "remap multicursor ctrl-L to esc" })
 
 -- System clipboard
 map("n", "<C-c>", '"+yy', { desc = "Copy line to system clipboard" })
