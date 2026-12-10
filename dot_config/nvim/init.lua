@@ -21,20 +21,20 @@ vim.o.exrc = true
 vim.o.fileencodings = "ucs-bom,utf-8,default,cp932,latin1"
 vim.o.fillchars = "foldopen:,foldclose:,fold:,foldsep: ,eob: "
 vim.o.foldlevelstart = 99
-vim.o.foldtext = ""
 vim.o.foldmethod = "indent"
+vim.o.foldtext = ""
 vim.o.formatlistpat = "^\\s*\\d\\+[\\.\\,\\)\\]\\}] \\|^\\s*[\\-\\*] "
 vim.o.formatoptions = "lnjq"
 vim.o.hlsearch = true
 vim.o.ignorecase = true
-vim.o.linebreak = true
 vim.o.incsearch = true
+vim.o.linebreak = true
 vim.o.listchars = "space:␠,tab:_,conceal:?,nbsp:+"
+vim.o.messagesopt = "hit-enter,history:500,timeout:4000,pager:<CR>,progress:c"
 vim.o.number = true
 vim.o.numberwidth = 2
 vim.o.ruler = false -- Disable the default ruler
 vim.o.scrolloff = 10 -- keep n lines above below cursor in view
-vim.o.smoothscroll = true -- only affects windows with wrap=true, treat wrapped lines as lines when scrolling
 vim.o.sessionoptions = "buffers,curdir,tabpages,winsize,help,globals,folds,resize"
 vim.o.shiftround = true -- Round indent
 vim.o.shiftwidth = 0 -- Size of an indent, 0 to inherit from tabstop
@@ -44,6 +44,7 @@ vim.o.showmode = false -- Dont show mode since we have a statusline
 vim.o.sidescrolloff = 8 -- Columns of context
 vim.o.signcolumn = "yes" -- Always show the signcolumn, otherwise it would shift the text each time
 vim.o.smartcase = true -- Don't ignore case with capitals
+vim.o.smoothscroll = true -- only affects windows with wrap=true, treat wrapped lines as lines when scrolling
 vim.o.spelllang = "en_us,medical"
 vim.o.splitbelow = true -- Put new windows below current
 vim.o.splitkeep = "screen"
@@ -76,7 +77,7 @@ require("vim._core.ui2").enable({
 			shell_out = "cmd",
 		},
 		dialog = { height = 0.5 },
-		msg = { height = 0.5, timeout = 4000 },
+		msg = { height = 0.5 },
 		pager = { height = 1 },
 	},
 })
