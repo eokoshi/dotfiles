@@ -524,7 +524,7 @@ if _G.Snacks == nil then
 						},
 						{ icon = " ", key = "q", desc = "Quit", action = ":qa" },
 					}
-					if vim.fn.has("win32") then
+					if vim.fn.has("win32") == 1 then
 						table.insert(cfg, 3, {
 							icon = " ",
 							key = "n",
